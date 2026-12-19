@@ -1,0 +1,25 @@
+BLUE-GREEN DEPLOY — ЭПИЗОД 78
+
+Состав: compose.yml, nginx.conf, deploy.py, app.py, Dockerfile, release.sh, github-actions/deploy.yml, QUICKSTART.md.
+
+1. На тестовом Linux VPS установите Docker Engine, Docker Compose v2 и Python 3.10+. Распакуйте файлы в отдельную папку.
+2. Из этой папки выполните:
+   docker build -t bluegreen-demo:v1 .
+   python3 deploy.py bootstrap bluegreen-demo:v1
+   curl -fsS http://127.0.0.1:8080/health
+3. Соберите новый тег:
+   docker build -t bluegreen-demo:v2 .
+   python3 deploy.py deploy bluegreen-demo:v2
+   python3 deploy.py status
+4. Проверьте длинный HTTP-запрос через /slow?seconds=12 одновременно с деплоем и серию обычных запросов. Дальнейшая настройка GitHub Actions, resume, rollback и ограничения — в QUICKSTART.md.
+5. Порты только на loopback; доступ извне через отдельно настроенный HTTPS-прокси. Cloudflare Tunnel необязателен. PostgreSQL или другая реальная БД приложения требуют совместимых миграций.
+6. Сделайте копии по правилу 3-2-1. Держите запас ресурсов для двух версий. Не отключайте проверку SSH host key.
+
+Без подписки на сервис деплоя. VPS и возможное превышение квоты GitHub Actions оплачиваются отдельно.
+Проверены 18 локальных сценариев контроллера и демо HTTP-сервера. YAML валиден. Docker, Nginx, GitHub Actions и production-нагрузка не запускались. Реальный деплой требует стендовой приемки.
+Исходники: https://github.com/Kavilucky/ep78-zero-downtime-deploy-3d
+VPS: Timeweb Cloud https://timeweb.cloud/r/nf413716 (ПАРТНЁРСКАЯ ССЫЛКА: автор получает вознаграждение; условия проверяйте при заказе).
+
+ВОПРОСЫ И ВНЕДРЕНИЕ ПОД КЛЮЧ
+Канал: @ByteAutomate_AI
+Контакт: @konstantin_100

@@ -1,0 +1,27 @@
+name: bluegreen-demo
+services:
+  blue:
+    image: ${BLUE_IMAGE:-bluegreen-demo:v1}
+    environment:
+      SLOT: blue
+      WARMUP_SECONDS: "3"
+    ports: ["127.0.0.1:18081:8000"]
+    stop_signal: SIGTERM
+    stop_grace_period: 40s
+    restart: unless-stopped
+  green:
+    image: ${GREEN_IMAGE:-bluegreen-demo:v1}
+    environment:
+      SLOT: green
+      WARMUP_SECONDS: "3"
+    ports: ["127.0.0.1:18082:8000"]
+    stop_signal: SIGTERM
+    stop_grace_period: 40s
+    restart: unless-stopped
+  proxy:
+    image: nginx:1.28-alpine
+    network_mode: host
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./runtime:/etc/nginx/deploy:ro
+    restart: unless-stopped
